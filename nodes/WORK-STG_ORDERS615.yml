@@ -1,0 +1,149 @@
+steps:
+  STG_ORDERS615-18c489e9-fab0-4cb7-882c-4f3b50a197f0:
+    operation:
+      config:
+        insertStrategy: INSERT
+        postSQL: ""
+        preSQL: ""
+        testsEnabled: true
+        truncateBefore: true
+      database: ""
+      deployEnabled: true
+      description: |-
+        Orders are not present for all customers. In fact, one-third of the customers do not have any order in
+        the database. The orders are assigned at random to two-thirds of the customers (see Clause 4: ). The purpose of
+        this is to exercise the capabilities of the DBMS to handle "dead data" when joining two or more tables.
+      id: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+      isMultisource: false
+      locationName: WORK
+      materializationType: table
+      metadata:
+        appliedNodeTests: []
+        columns:
+          - columnReference:
+              columnCounter: fb74376b-19b8-4a98-ac3a-aac743ee7957
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: NUMBER(38,0)
+            description: SF*1,500,000 are sparsely populated
+            name: O_ORDERKEY
+            nullable: true
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 45d9ae21-0793-4656-ab8b-defa9c359392
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 57112c14-ce95-4151-b9c3-64c670169d3c
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: NUMBER(38,0)
+            description: Foreign Key to C_CUSTKEY
+            name: O_CUSTKEY
+            nullable: true
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: dc335a3b-791f-40b1-9401-47e9b6aa2fd3
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 0edb87f8-0da5-4081-9f92-3a60bbdc2e6d
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: VARCHAR(1)
+            description: ""
+            name: O_ORDERSTATUS
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 50a1879c-a5d2-4f7f-bfd1-32b32864cf05
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: f25eec8f-212d-4668-8616-7aaf81e5c832
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: NUMBER(12,2)
+            description: ""
+            name: O_TOTALPRICE
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 75be1417-f0d3-4d85-9d8a-bfbf6455efeb
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 64ae0615-441d-4dc6-a135-fefef46ea003
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: DATE
+            description: ""
+            name: O_ORDERDATE
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 8a9465f7-dd66-42dd-94cc-70b26a9c5a33
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 7d56f7ad-5898-4fa6-af41-60e2af9a1625
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: VARCHAR(15)
+            description: ""
+            name: O_ORDERPRIORITY
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 09342635-e88b-48bb-b5e9-c794715f2148
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 25290737-1eb4-4115-8f01-90bce036fb57
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: VARCHAR(15)
+            description: ""
+            name: O_CLERK
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 8b7da2d1-3b4c-4e8c-b5a7-1b937147d435
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 25167bd6-c48d-4e79-affd-27184d1ea565
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: NUMBER(38,0)
+            description: ""
+            name: O_SHIPPRIORITY
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: aff9115c-db07-4097-86ed-aa2ae168273b
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+          - columnReference:
+              columnCounter: 3b6eebe2-a755-4bdb-bb78-eb97c7e3fca6
+              stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
+            dataType: VARCHAR(79)
+            description: ""
+            name: O_COMMENT
+            nullable: false
+            sourceColumnReferences:
+              - columnReferences:
+                  - columnCounter: 97211d9a-401e-4268-862a-cc7e4d9b8208
+                    stepCounter: 3b44d7bf-72ff-4c63-a3ac-1a26a63e2fd2
+                transform: ""
+        cteString: ""
+        enabledColumnTestIDs: []
+        sourceMapping:
+          - aliases: {}
+            customSQL:
+              customSQL: ""
+            dependencies:
+              - locationName: WORK
+                nodeName: STG_ORDERS107
+            join:
+              joinCondition: FROM {{ ref('WORK', 'STG_ORDERS107') }} "STG_ORDERS107"
+            name: STG_ORDERS615
+            noLinkRefs: []
+      name: STG_ORDERS615
+      overrideSQL: false
+      schema: ""
+      sqlType: Stage
+      type: sql
+    stepCounter: 18c489e9-fab0-4cb7-882c-4f3b50a197f0
