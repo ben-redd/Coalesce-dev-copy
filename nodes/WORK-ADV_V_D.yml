@@ -1,0 +1,50 @@
+fileVersion: 1
+id: b7f7675b-c27c-4dc9-a6d6-f0268125e121
+name: ADV_V_D
+operation:
+  config:
+    insertStrategy: UNION
+    selectDistinct: false
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: view
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c7f05c2c-47d2-4369-93e3-6b4d74421d35
+          stepCounter: b7f7675b-c27c-4dc9-a6d6-f0268125e121
+        config: {}
+        dataType: VARIANT
+        description: ""
+        name: V
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 28c3829a-7cba-4bf3-961d-f14228b521e5
+                stepCounter: 9268b196-3c8a-4657-b7a5-c8c27b431f62
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases: {}
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_C
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_C') }} "STG_C"
+        name: ADV_V_D
+        noLinkRefs: []
+  name: ADV_V_D
+  overrideSQL: false
+  schema: ""
+  sqlType: advanced-view:::46
+  type: sql
+  version: 1
+type: Node
