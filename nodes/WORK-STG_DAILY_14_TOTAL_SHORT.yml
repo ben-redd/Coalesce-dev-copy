@@ -1,0 +1,67 @@
+fileVersion: 1
+id: 38a7f143-8b89-4202-84a8-916a3e771ba6
+name: STG_DAILY_14_TOTAL_SHORT
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: BEN_EDW
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5013c57d-1e74-4d43-afe8-c39ef236f0aa
+          stepCounter: 38a7f143-8b89-4202-84a8-916a3e771ba6
+        config: {}
+        dataType: VARIANT
+        description: ""
+        name: V
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: d6f394a4-b8f2-4f36-89be-19356eeefd8e
+                stepCounter: 5f756acf-0fa6-4bb4-abeb-54f3c1e7e396
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 29a684f6-92a1-4e71-9651-cc24ebff27db
+          stepCounter: 38a7f143-8b89-4202-84a8-916a3e771ba6
+        config: {}
+        dataType: TIMESTAMP_NTZ(9)
+        description: ""
+        name: T
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e0b0dcb8-fc41-49e6-a1d6-444d75a6d780
+                stepCounter: 5f756acf-0fa6-4bb4-abeb-54f3c1e7e396
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases: {}
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SAMPLE
+            nodeName: DAILY_14_TOTAL_SHORT
+        join:
+          joinCondition: FROM {{ ref('SAMPLE', 'DAILY_14_TOTAL_SHORT') }} "DAILY_14_TOTAL_SHORT"
+        name: STG_DAILY_14_TOTAL_SHORT
+        noLinkRefs: []
+  name: STG_DAILY_14_TOTAL_SHORT
+  overrideSQL: false
+  schema: DEV_7.1.0_MAIN_WS
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
