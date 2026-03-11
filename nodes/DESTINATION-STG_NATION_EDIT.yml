@@ -1,0 +1,81 @@
+fileVersion: 1
+id: b48a6cd1-bc20-497d-99f2-6dceec7a1b5e
+name: STG_NATION_EDIT
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: BEN_EDW
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: DESTINATION
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 923ad0f2-901c-4645-90b8-51fcaee9939a
+          stepCounter: b48a6cd1-bc20-497d-99f2-6dceec7a1b5e
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: N_NATIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ddd35544-57a5-49c9-80d5-f00b65342f67
+                stepCounter: 162840f6-7ddb-4f2d-818b-9452ce8f0fa5
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 539a034b-6c4e-44d5-9443-7670afd8aed9
+          stepCounter: b48a6cd1-bc20-497d-99f2-6dceec7a1b5e
+        config: {}
+        dataType: VARCHAR(25)
+        description: ""
+        name: N_NAME
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c14db470-9c89-4f8d-b587-9110c0aa5cff
+                stepCounter: 162840f6-7ddb-4f2d-818b-9452ce8f0fa5
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c402f820-e6ae-4c80-85c4-90b4195c3f65
+          stepCounter: b48a6cd1-bc20-497d-99f2-6dceec7a1b5e
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: N_REGIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8d506fb9-44f7-4102-b4ee-55c052f1aa72
+                stepCounter: 162840f6-7ddb-4f2d-818b-9452ce8f0fa5
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases: {}
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SOURCE
+            nodeName: NATION
+        join:
+          joinCondition: FROM {{ ref('SOURCE', 'NATION') }} "NATION"
+        name: STG_NATION_EDIT
+        noLinkRefs: []
+  name: STG_NATION_EDIT
+  overrideSQL: false
+  schema: SIMPLE_DAG_WS
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
