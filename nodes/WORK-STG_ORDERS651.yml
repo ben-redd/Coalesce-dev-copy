@@ -1,0 +1,169 @@
+fileVersion: 1
+id: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+name: STG_ORDERS651
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: |-
+    Orders are not present for all customers. In fact, one-third of the customers do not have any order in
+    the database. The orders are assigned at random to two-thirds of the customers (see Clause 4: ). The purpose of
+    this is to exercise the capabilities of the DBMS to handle "dead data" when joining two or more tables.
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ab1f79ac-d32f-4d41-a722-34ad6f8a2080
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: NUMBER(38,0)
+        description: SF*1,500,000 are sparsely populated
+        name: O_ORDERKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b408b34d-f76e-4eee-bc5f-4ac81170e96d
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ec60334b-cfcd-4d41-8349-d39d0e10f68b
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: NUMBER(38,0)
+        description: Foreign Key to C_CUSTKEY
+        name: O_CUSTKEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b37800d3-3b83-4ca2-a239-19a3be2e717e
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ff07ecdb-df60-4b3d-8b4a-651888a39a1e
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: VARCHAR(1)
+        description: ""
+        name: O_ORDERSTATUS
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e49aaaea-dd83-4ef7-84d3-6d2645cde2d7
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: efac5657-4ede-4799-b1be-043bf17dfc5e
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: NUMBER(12,2)
+        description: ""
+        name: O_TOTALPRICE
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 66bcad65-1d3d-4c4f-bf11-2ca3db35307a
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fb954eec-1550-4c4a-9879-f855aec8bf90
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: DATE
+        description: ""
+        name: O_ORDERDATE
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 46ca1b4e-e95d-4fbe-b886-711599ce652d
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 04adc32b-dde8-422f-84e7-f3ba7e58e98e
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: VARCHAR(15)
+        description: ""
+        name: O_ORDERPRIORITY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0802e2d4-4f00-4d26-94bd-e010171a11dc
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8c32f5d5-7c18-4fe8-bd0a-bac2ca4717be
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: VARCHAR(15)
+        description: ""
+        name: O_CLERK
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 9125e50c-0ca5-408e-a1b5-1c5b2a0bcc56
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 19ec4de4-83bb-4998-bc73-67ac8c7d1d6c
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: O_SHIPPRIORITY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 8dbd838a-62d9-4f9f-b75c-320e493719e0
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 8d633f70-7acf-415f-bbda-5820374e4ce9
+          stepCounter: f7a7e1f6-e894-44b5-adf9-8569aa53835d
+        config: {}
+        dataType: VARCHAR(79)
+        description: ""
+        name: O_COMMENT
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 191ff0d5-fa79-4dfe-b998-c16a9a21121e
+                stepCounter: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_ORDERS215: 124e69d1-3af6-40e2-b0b2-08b8a23bbb44
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_ORDERS215
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_ORDERS215') }} "STG_ORDERS215"
+        name: STG_ORDERS651
+        noLinkRefs: []
+  name: STG_ORDERS651
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

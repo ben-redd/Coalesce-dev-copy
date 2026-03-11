@@ -1,0 +1,82 @@
+fileVersion: 1
+id: cf910545-bb33-4e6d-a2ce-247cb692af55
+name: STG_REGION92
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 1dc0abe4-ae2f-4e21-95d4-03632c5e7d3c
+          stepCounter: cf910545-bb33-4e6d-a2ce-247cb692af55
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: R_REGIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e19d2e83-634e-4d48-8d46-60ff66ecedd7
+                stepCounter: 575674e8-28c3-4cc0-929f-2d952b76b3af
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 36ec5f36-fbc2-4328-afd8-b3387e30cd48
+          stepCounter: cf910545-bb33-4e6d-a2ce-247cb692af55
+        config: {}
+        dataType: VARCHAR(25)
+        description: ""
+        name: R_NAME
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 386be8d7-8b86-4b4c-bdb7-38e327962335
+                stepCounter: 575674e8-28c3-4cc0-929f-2d952b76b3af
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: b6c27f78-b805-4590-9c36-df1879a8c4bf
+          stepCounter: cf910545-bb33-4e6d-a2ce-247cb692af55
+        config: {}
+        dataType: VARCHAR(152)
+        description: ""
+        name: R_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 894e25d6-ef62-456b-92c7-d96e00848d7e
+                stepCounter: 575674e8-28c3-4cc0-929f-2d952b76b3af
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_REGION33: 575674e8-28c3-4cc0-929f-2d952b76b3af
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_REGION33
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_REGION33') }} "STG_REGION33"
+        name: STG_REGION92
+        noLinkRefs: []
+  name: STG_REGION92
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

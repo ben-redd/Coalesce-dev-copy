@@ -1,0 +1,110 @@
+fileVersion: 1
+id: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+name: STG_PARTSUPP552
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 12d4fea8-13b8-492a-9ca5-bc1e6aef5699
+          stepCounter: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+        config: {}
+        dataType: NUMBER(38,0)
+        description: Foreign Key to P_PARTKEY
+        name: PS_PARTKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 893d8310-a6ec-4772-bb51-e411b02fc2b0
+                stepCounter: 3761163c-6447-4d39-becd-a78ef15ebb3b
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 3df15f13-fb85-4898-b5c4-364c3a074540
+          stepCounter: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+        config: {}
+        dataType: NUMBER(38,0)
+        description: Foreign Key to S_SUPPKEY
+        name: PS_SUPPKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: b283b20a-b025-490f-9cf5-1634cafc2eab
+                stepCounter: 3761163c-6447-4d39-becd-a78ef15ebb3b
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: bc195cf5-9c47-4483-be5d-648a77485a58
+          stepCounter: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: PS_AVAILQTY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c4eb4193-68ad-44e8-98f1-ec6f0a89bf3d
+                stepCounter: 3761163c-6447-4d39-becd-a78ef15ebb3b
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: aa77c53e-eda7-4de2-9b23-522f9f5c1bb1
+          stepCounter: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+        config: {}
+        dataType: NUMBER(12,2)
+        description: ""
+        name: PS_SUPPLYCOST
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 78c1d8e8-8b2f-4240-b55d-3609378e54bd
+                stepCounter: 3761163c-6447-4d39-becd-a78ef15ebb3b
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0ccf80e7-9fb7-4080-b477-3516701d3dde
+          stepCounter: 723492b1-1687-4b0c-8db4-ffb0cf7268d3
+        config: {}
+        dataType: VARCHAR(199)
+        description: ""
+        name: PS_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 2a28b0eb-6bd7-4a0d-8cb3-b19304887ba0
+                stepCounter: 3761163c-6447-4d39-becd-a78ef15ebb3b
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_PARTSUPP245: 3761163c-6447-4d39-becd-a78ef15ebb3b
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_PARTSUPP245
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_PARTSUPP245') }} "STG_PARTSUPP245"
+        name: STG_PARTSUPP552
+        noLinkRefs: []
+  name: STG_PARTSUPP552
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

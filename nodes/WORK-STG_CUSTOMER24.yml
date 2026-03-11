@@ -1,0 +1,124 @@
+fileVersion: 1
+id: bcba7207-5d05-458b-bc8d-343ca9429d9b
+name: STG_CUSTOMER24
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 558bdbef-d38b-4367-be76-b4be5c93454e
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: NUMBER(38,0)
+        description: SF*150,000 are populated
+        name: C_CUSTKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: e74a6760-1d65-4c8e-8384-c0effad0782a
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ff630b29-d768-4cd9-86ba-b1dcfdbc003d
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: VARCHAR(25)
+        description: ""
+        name: C_NAME
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 4c7c856e-4901-4302-b311-099065c1f29d
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5fd3e902-06f2-4d35-862a-daa25a6e0777
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: VARCHAR(40)
+        description: ""
+        name: C_ADDRESS
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 21ca4666-c5f7-4927-8e9a-8ae637a0b1c9
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 03be3cdd-0354-454f-8de3-eb4b962de630
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: NUMBER(38,0)
+        description: Foreign Key to N_NATIONKEY
+        name: C_NATIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 876614d4-1b08-49a1-aff4-4d00955d3313
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 18ee5924-be17-4bc1-9678-583b2ca2540e
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: VARCHAR(15)
+        description: ""
+        name: C_PHONE
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 91060088-d068-435e-b1c4-ae5f7f4a705f
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: f52817a7-30a0-45fa-9385-bf519a00268b
+          stepCounter: bcba7207-5d05-458b-bc8d-343ca9429d9b
+        config: {}
+        dataType: NUMBER(12,2)
+        description: ""
+        name: C_ACCTBAL
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 5f0dfa34-dcaf-4d58-b152-8841168fac29
+                stepCounter: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          V_CUSTOMER1: cb5ff4c2-651f-4a9b-8797-a82626bce8f0
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: V_CUSTOMER1
+        join:
+          joinCondition: FROM {{ ref('WORK', 'V_CUSTOMER1') }} "V_CUSTOMER1"
+        name: STG_CUSTOMER24
+        noLinkRefs: []
+  name: STG_CUSTOMER24
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

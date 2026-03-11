@@ -1,0 +1,138 @@
+fileVersion: 1
+id: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+name: STG_SUPPLIER32
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: ""
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: ada843ef-6098-4a0a-8626-235084181a8c
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: NUMBER(38,0)
+        description: SF*10,000 are populated
+        name: S_SUPPKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7009ff32-5f5c-4429-acd6-157beaf3a43a
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 9018e3d6-e34f-4172-a74b-7c87b6e42886
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: VARCHAR(25)
+        description: ""
+        name: S_NAME
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 0b964d33-16f4-41cc-a052-2637fd858fe0
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: b12f9941-97c9-4939-867a-492570f8c8ce
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: VARCHAR(40)
+        description: ""
+        name: S_ADDRESS
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 91f11562-02b9-404f-8860-7ff89c5f2644
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 648696e4-b406-4073-89a5-a70be49210e7
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: NUMBER(38,0)
+        description: Foreign Key to N_NATIONKEY
+        name: S_NATIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 7704e571-b217-45cb-9016-bae20bcf345b
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 5e6fea84-5b3c-48ac-984e-00d38db75b08
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: VARCHAR(15)
+        description: ""
+        name: S_PHONE
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c63f8ec8-c467-46be-9505-a447b7a23d4e
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: bf7ec19b-6574-4f21-b1ad-f6ed1ff572ea
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: NUMBER(12,2)
+        description: ""
+        name: S_ACCTBAL
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 07d59c31-89fb-4ab4-972c-5cf3f5f2b84d
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: cea64b2b-698b-42b5-a5a1-9ccd2f936498
+          stepCounter: f322d267-2cab-4efa-a8db-ba1c3b2a7efd
+        config: {}
+        dataType: VARCHAR(101)
+        description: ""
+        name: S_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 12e83cc0-99ff-44ea-a984-decdbf262b00
+                stepCounter: 58fd49f9-1353-40b7-89e5-50f113422d6c
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_SUPPLIER10: 58fd49f9-1353-40b7-89e5-50f113422d6c
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_SUPPLIER10
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_SUPPLIER10') }} "STG_SUPPLIER10"
+        name: STG_SUPPLIER32
+        noLinkRefs: []
+  name: STG_SUPPLIER32
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node

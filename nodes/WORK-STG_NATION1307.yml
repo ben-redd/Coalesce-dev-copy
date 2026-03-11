@@ -1,0 +1,110 @@
+fileVersion: 1
+id: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+name: STG_NATION1307
+operation:
+  config:
+    insertStrategy: INSERT
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+    truncateBefore: true
+  database: ""
+  deployEnabled: true
+  description: Creates the STG_NATION42 table, truncates it, and then loads data into it from the STG_NATION21 table.
+  isMultisource: false
+  locationName: WORK
+  materializationType: table
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: eb3857e2-82e3-40db-9e0a-1fc1d84a7e55
+          stepCounter: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: N_NATIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: ee12cd17-16f6-4bca-95ff-4c114d374e11
+                stepCounter: 4c808959-e813-41dd-b294-9a07fea29144
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 35321503-dab8-40fb-ad76-3f1c1d1d702d
+          stepCounter: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+        config: {}
+        dataType: VARCHAR(25)
+        description: ""
+        name: N_NAME
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c4ce64b5-7a9f-41e0-a30b-3b11581c7ad3
+                stepCounter: 4c808959-e813-41dd-b294-9a07fea29144
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 15428bfa-180f-4d14-a7e9-94720461f0c5
+          stepCounter: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+        config: {}
+        dataType: NUMBER(38,0)
+        description: ""
+        name: N_REGIONKEY
+        nullable: false
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 2fbcabe6-0ad3-496b-a1c8-fabb49c6f8c8
+                stepCounter: 4c808959-e813-41dd-b294-9a07fea29144
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 19db88c3-eb1b-41b2-8fc9-3697f480f252
+          stepCounter: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+        config: {}
+        dataType: VARCHAR(152)
+        description: ""
+        name: N_COMMENT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 19c503e7-b7d5-42d2-9a17-9012cecb9b32
+                stepCounter: 4c808959-e813-41dd-b294-9a07fea29144
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 933fd90a-8f4f-4315-b87c-821f9d67b0ab
+          stepCounter: 13856e85-f0b4-42b8-b1dd-d938f16a36e9
+        config: {}
+        dataType: NUMBER
+        description: ""
+        name: N_TEST
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: c1621d0b-0ae3-43b8-9077-01416352ae07
+                stepCounter: 4c808959-e813-41dd-b294-9a07fea29144
+            transform: ""
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          STG_NATION165: 4c808959-e813-41dd-b294-9a07fea29144
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: WORK
+            nodeName: STG_NATION165
+        join:
+          joinCondition: FROM {{ ref('WORK', 'STG_NATION165') }} "STG_NATION165"
+        name: STG_NATION1307
+        noLinkRefs: []
+  name: STG_NATION1307
+  overrideSQL: false
+  schema: ""
+  sqlType: Stage
+  type: sql
+  version: 1
+type: Node
