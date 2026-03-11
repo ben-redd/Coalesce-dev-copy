@@ -1,0 +1,172 @@
+fileVersion: 1
+id: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+name: MY_SALES_VIEW
+operation:
+  config:
+    postSQL: ""
+    preSQL: ""
+    testsEnabled: true
+  database: ""
+  deployEnabled: true
+  description: Aggregated sales data
+  isMultisource: false
+  locationName: WORK
+  materializationType: view
+  metadata:
+    appliedNodeTests: []
+    columns:
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 0f4fceff-4ae2-4235-81e0-af314fb8ff68
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: NUMBER
+        description: ""
+        isSurrogateKey: true
+        name: MY_SALES_VIEW_KEY
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 019b2375-dc7f-7409-a35f-db5e3b8bd914
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: NUMBER
+        description: Sum of the total price from the Orders table. Used in financial reporting to track overall sales performance. Calculated by summing the 'O_TOTALPRICE' column from the Orders table. This aggregated metric provides insights into revenue trends and is used in executive dashboards. It is not a primary or foreign key. Serves as a key performance indicator for sales teams.
+        isBusinessKey: true
+        name: TOTAL_SALES_AMOUNT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 10beb97b-f4df-42e0-8c7b-001353b8326b
+                stepCounter: 8dbb31c0-07e8-4707-ba22-7a64630f3a91
+            transform: SUM("ORDERS"."O_TOTALPRICE")
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 019b2375-dc7f-7409-a35f-dda27f212ca1
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: NUMBER
+        description: Total number of orders. Derived by counting the 'O_ORDERKEY' column from the Orders table. Used in operational reports to monitor order volume. This metric helps in capacity planning and logistics management. It is not a primary or foreign key. Provides a high-level view of business activity and customer engagement. Essential for tracking growth and identifying peak seasons.
+        name: ORDER_COUNT
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: bcde7e74-eb37-4681-a788-b90bef2d76b1
+                stepCounter: 8dbb31c0-07e8-4707-ba22-7a64630f3a91
+            transform: COUNT("ORDERS"."O_ORDERKEY")
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 019b2375-dc7f-7409-a35f-e3942a74fdc0
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: NUMBER
+        description: Average order value calculated from the Orders table. Determined by averaging the 'O_TOTALPRICE' column. Used in pricing strategy analysis and customer behavior studies. This metric helps in understanding purchasing patterns and optimizing sales tactics. It is not a primary or foreign key. Provides insights into revenue per transaction and informs marketing campaigns.
+        name: AVERAGE_ORDER_VALUE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences:
+              - columnCounter: 10beb97b-f4df-42e0-8c7b-001353b8326b
+                stepCounter: 8dbb31c0-07e8-4707-ba22-7a64630f3a91
+            transform: AVG("ORDERS"."O_TOTALPRICE")
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 7acd268c-5d28-49c5-b088-578f004ce789
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: NUMBER
+        description: ""
+        isSystemVersion: true
+        name: SYSTEM_VERSION
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: fd07123a-289e-4338-81d2-64bf7dc9deee
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: VARCHAR
+        description: ""
+        isSystemCurrentFlag: true
+        name: SYSTEM_CURRENT_FLAG
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: ""
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 7d1898ac-1ac0-4470-a173-3031dbb89ca0
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        isSystemStartDate: true
+        name: SYSTEM_START_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST(CURRENT_TIMESTAMP AS TIMESTAMP)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: c74ad1c9-edab-4dbc-bd05-7fdd2fa89a92
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        isSystemEndDate: true
+        name: SYSTEM_END_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST('2999-12-31 00:00:00' AS TIMESTAMP)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: eec0c68f-ab98-4912-9c89-3885a3ccb8c7
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        isSystemCreateDate: true
+        name: SYSTEM_CREATE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST(CURRENT_TIMESTAMP AS TIMESTAMP)
+      - appliedColumnTests: {}
+        columnReference:
+          columnCounter: 40816d4a-0717-47cb-8cea-58bf10740cce
+          stepCounter: 54eba5f4-da2a-4761-819a-c3a6fcb154f1
+        config: {}
+        dataType: TIMESTAMP
+        description: ""
+        isSystemUpdateDate: true
+        name: SYSTEM_UPDATE_DATE
+        nullable: true
+        sourceColumnReferences:
+          - columnReferences: []
+            transform: CAST(CURRENT_TIMESTAMP AS TIMESTAMP)
+    cteString: ""
+    enabledColumnTestIDs: []
+    sourceMapping:
+      - aliases:
+          ORDERS: 8dbb31c0-07e8-4707-ba22-7a64630f3a91
+        customSQL:
+          customSQL: ""
+        dependencies:
+          - locationName: SAMPLE
+            nodeName: ORDERS
+        join:
+          joinCondition: FROM {{ ref('SAMPLE', 'ORDERS') }} ORDERS
+        name: MY_SALES_VIEW
+        noLinkRefs: []
+  name: MY_SALES_VIEW
+  overrideSQL: false
+  schema: ""
+  sqlType: Dimension
+  type: sql
+  version: 1
+type: Node
